@@ -1,0 +1,30 @@
+# Nginx伪静态重写规则 - 博客系统专用
+# 将此配置添加到nginx的server块中
+
+
+# 前台路由重写
+location / {
+    # 如果请求的不是真实存在的文件或目录，则重写到index.php
+    try_files $uri $uri/ /index.php?$query_string;
+}
+
+
+# 后台管理路由重写
+location /admin {
+    # 后台路由重写到admin.php
+    try_files $uri $uri/ /admin.php?$query_string;
+}
+
+
+# 文章详情页路由重写
+location ~ ^/post/([\w-]+)$ {
+    # 将/post/slug格式重写到index.php
+    try_files $uri $uri/ /index.php?slug=$1;
+}
+
+
+# 分类页面路由重写
+location ~ ^/category/([\w-]+)$ {
+    # 将/category/slug格式重写到index.php
+    try_files $uri $uri/ /index.php?category=$1;
+}
